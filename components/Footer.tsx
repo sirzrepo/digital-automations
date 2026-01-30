@@ -68,7 +68,7 @@ const Footer: React.FC = () => {
               </a>
 
               {/* Linktree Icon */}
-              <a href="#" className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 hover:text-green-600 hover:border-green-600 hover:shadow-lg transition-all duration-300 group" aria-label="Linktree">
+              <a href="https://linktr.ee/sirzsupport" className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 hover:text-green-600 hover:border-green-600 hover:shadow-lg transition-all duration-300 group" aria-label="Linktree">
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                   <path d="M13.511 5.833h4.662l-6.173-6.173-6.173 6.173h4.662v4.071H5.827l6.173 6.174 6.173-6.174h-4.662V5.833zM12 11.667l-2.022 2.022h4.044L12 11.667zm6.173 5.833H5.827l6.173 6.174 6.173-6.174zM10.489 24h3.022v-3.022h-3.022V24z"/>
                 </svg>
