@@ -35,6 +35,7 @@ const webServices = [
 ];
 
 const Services: React.FC = () => {
+  const from = encodeURIComponent(window.location.href);
   return (
     <section id="services" className="py-32 bg-slate-50">
       <div className="max-w-[1400px] mx-auto px-6">
@@ -77,7 +78,7 @@ const Services: React.FC = () => {
               <h3 className="text-3xl font-black tracking-tight">Slow site killing your sales?</h3>
               <p className="text-slate-400 text-lg mt-2">Get a free technical performance audit from our engineering team.</p>
            </div>
-           <button className="px-10 py-5 bg-white text-slate-900 font-black rounded-2xl hover:bg-slate-50 transition-all shadow-xl relative z-10">
+           <button onClick={() => window.location.href = `https://www.sirz.co.uk/dynamic-contact?from=${from}`}  className="px-10 py-5 bg-white text-slate-900 font-black rounded-2xl hover:bg-slate-50 transition-all shadow-xl relative z-10">
              Get Free Performance Audit
            </button>
         </div>

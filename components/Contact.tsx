@@ -2,6 +2,7 @@
 import React from 'react';
 
 const Contact: React.FC = () => {
+  const from = encodeURIComponent(window.location.href);
   return (
     <section id="contact" className="py-32 bg-slate-900 text-white text-center relative overflow-hidden">
       {/* Decorative gradient blur */}
@@ -12,16 +13,16 @@ const Contact: React.FC = () => {
         <p className="text-lg md:text-xl text-gray-400 mb-12 max-w-2xl mx-auto font-medium">Empower your growth strategy with AI-driven campaign management and real-time ROAS optimization.</p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-           <button className="w-full sm:w-auto px-10 py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/20">
+           <button onClick={() => window.location.href = `https://www.sirz.co.uk/dynamic-contact?from=${from}`}  className="w-full sm:w-auto px-10 py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/20">
              Talk to a Strategist
            </button>
-           <button className="w-full sm:w-auto px-10 py-4 border border-white/20 text-white rounded-xl font-bold hover:bg-white/5 transition-all">
+           {/* <button className="w-full sm:w-auto px-10 py-4 border border-white/20 text-white rounded-xl font-bold hover:bg-white/5 transition-all">
              View Our Results
-           </button>
+           </button> */}
         </div>
         
         <div className="mt-12">
-          <a href="#" className="text-blue-400 font-extrabold text-lg hover:underline underline-offset-8">Join the waitlist for Q3!</a>
+          <a href={`https://www.sirz.co.uk/dynamic-contact?from=${from}`} className="text-blue-400 font-extrabold text-lg hover:underline underline-offset-8">Join the waitlist for Q3!</a>
           <p className="text-gray-500 text-sm mt-3">The leader in performance-first marketing.</p>
         </div>
       </div>

@@ -125,11 +125,11 @@ const Testimonials: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-20 text-center">
+        {/* <div className="mt-20 text-center">
           <button className="px-10 py-4 bg-slate-900 text-white rounded-xl font-bold text-sm hover:bg-black transition-all shadow-lg">
             See More Success Stories
           </button>
-        </div>
+        </div> */}
       </div>
     </section>
   );

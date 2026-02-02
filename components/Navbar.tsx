@@ -42,7 +42,7 @@ const from = encodeURIComponent(window.location.href);
         </div>
 
         <div className="hidden lg:flex items-center space-x-4 font-semibold text-[14px]">
-          <a href="#" className="px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all">Start Project</a>
+          <a href={`https://www.sirz.co.uk/dynamic-contact?from=${from}`} className="px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all">Start Project</a>
           <a href={`https://www.sirz.co.uk/dynamic-contact?from=${from}`} className="px-6 py-2.5 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-all">Contact</a>
         </div>
 

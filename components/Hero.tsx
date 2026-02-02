@@ -2,6 +2,7 @@
 import React from 'react';
 
 const Hero: React.FC = () => {
+  const from = encodeURIComponent(window.location.href);
   return (
     <section id="home" className="pt-32 pb-20 bg-white overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6">
@@ -24,10 +25,10 @@ const Hero: React.FC = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row items-start gap-4 mb-12">
-              <button className="px-10 py-5 bg-blue-600 text-white rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-2xl shadow-blue-200/50">
+              <button onClick={() => window.location.href = `https://www.sirz.co.uk/dynamic-contact?from=${from}`} className="px-10 py-5 bg-blue-600 text-white rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-2xl shadow-blue-200/50">
                 Start My Project
               </button>
-              <button className="px-10 py-5 border border-slate-200 text-slate-700 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all">
+              <button onClick={() => window.location.href = `https://www.sirz.co.uk/dynamic-contact?from=${from}`} className="px-10 py-5 border border-slate-200 text-slate-700 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all">
                 View Showcase
               </button>
             </div>
