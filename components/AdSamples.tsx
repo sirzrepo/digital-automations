@@ -1,21 +1,14 @@
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 
-const categories = [
-  'All',
-  'Products',
-  'Fashion',
-  'SaaS',
-  'Testimonial Ads',
-  'Lifestyle',
-  'AI Avatar',
-  'UGC',
-  'Billboard',
-  'Infographics',
-  'Carousels'
-];
+interface Ad {
+  id: string;
+  title: string;
+  img: string;
+  category: string;
+}
 
-const adCreatives: Record<string, { title: string; img: string }[]> = {
+const _dummy = {
   Products: [
     { title: 'Minimalist Watch', img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800' },
     { title: 'Premium Headphones', img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800' },
@@ -81,23 +74,46 @@ const adCreatives: Record<string, { title: string; img: string }[]> = {
 
 const AdSamples: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('All');
+  // Dynamic data from backend
+  const [categories, setCategories] = useState<string[]>(['All']);
+  const [images, setImages] = useState<Ad[]>([]);
+  // const API_BASE_URL = (import.meta as any).env?.VITE_API_BASE_URL ?? '';
+  const API_BASE_URL = 'https://api.sirz.co.uk';
 
-  const filteredCreatives = useMemo(() => {
-    const buildAds = (
-      category: string,
-      ads: { title: string; img: string }[],
-    ) =>
-      ads.map((ad, idx) => ({ ...ad, category, id: `${idx}-${ad.title}` }));
+  useEffect(() => {
+    const fetchImages = async () => {
+      try {
+        const endpoint =
+          activeCategory === 'All'
+            ? `${API_BASE_URL}/api/digital-images/published`
+            : `${API_BASE_URL}/api/digital-images/category/${encodeURIComponent(activeCategory)}`;
 
-    if (activeCategory === 'All') {
-      return Object.entries(adCreatives).flatMap(([cat, ads]) =>
-        buildAds(cat, ads),
-      );
-    }
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error(`Failed fetching images: ${res.statusText}`);
+        const data = await res.json();
 
-    const ads = adCreatives[activeCategory] || [];
-    return buildAds(activeCategory, ads);
-  }, [activeCategory]);
+        const mapped: Ad[] = data.map((item: any) => ({
+          id: item._id ?? item.id ?? `${item.title}-${item.image}`,
+          title: item.title,
+          img: item.image ?? item.img,
+          category: item.category,
+        }));
+
+        setImages(mapped);
+
+        if (activeCategory === 'All') {
+          const unique = Array.from(new Set(mapped.map((d) => d.category))).sort();
+          setCategories(['All', ...unique]);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchImages();
+  }, [activeCategory, API_BASE_URL]);
+
+  const filteredCreatives = useMemo(() => images, [images]);
 
   return (
     <section id="ads" className="py-24 bg-white border-y border-slate-200">

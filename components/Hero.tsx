@@ -16,8 +16,8 @@ const Hero: React.FC = () => {
               <span className="text-[10px] font-black uppercase tracking-widest">Engineering Digital Excellence</span>
             </div>
             
-            <h1 className="text-6xl md:text-[90px] font-black text-slate-900 mb-8 leading-[0.95] tracking-tight">
-              Websites that <br/><span className="text-blue-600">Perform.</span>
+            <h1 className="text-6xl md:text-[90px] font-black text-slate-900 mb-8 capitalize leading-[0.95] tracking-tight">
+              digital marketing <br/><span className="text-blue-600">that works.</span>
             </h1>
             
             <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-xl leading-relaxed">
